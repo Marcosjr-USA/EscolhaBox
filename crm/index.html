@@ -8,16 +8,87 @@ main{max-width:1500px;margin:auto;padding:36px 4vw 50px}h1{font-size:clamp(26px,
 @media(max-width:480px){main{padding:22px 14px}header{padding:14px}.cards{grid-template-columns:repeat(2,1fr)}.card{padding:13px}.card strong{font-size:27px}.card:last-child{grid-column:1/-1}.panel{padding:15px}.list{padding:0}.tools .btn{font-size:14px;padding:9px 12px}.actions{flex-wrap:wrap}.bar-row{grid-template-columns:120px 1fr 24px}}
 
 .select-cell{width:46px;text-align:center;padding:10px}.select-cell input{width:18px;height:18px;accent-color:var(--green);cursor:pointer;vertical-align:middle}.row-actions{display:flex;gap:7px;align-items:center}.remove-row{background:#fff;border:1px solid #e6c5c0;color:#a13c31;padding:7px 11px;border-radius:7px;font-weight:700}.remove-row:hover,.bulk-remove:hover{background:#fae1e1}.bulk-remove{background:#fff;color:#a13c31;border:1px solid #e6c5c0;border-radius:9px;padding:10px 14px;font-weight:700}.bulk-remove:disabled{color:#a2a2a2;border-color:#dce5df;cursor:not-allowed}.selection-tools{display:flex;gap:12px;align-items:center;padding:0 20px 14px;flex-wrap:wrap}.selection-tools .small{font-size:14px}
-.original-logo{display:block;width:190px;max-width:45vw;height:auto;max-height:60px;object-fit:contain;object-position:left center}header{background:#101112}</style></head><body>
-<header><div><img class="original-logo" src="../logo.png" alt="EscolhaBox — logomarca original"><div class="small">Conveniência inteligente</div></div><div><button id="backup">Exportar backup</button></div></header><div id="syncStatus" role="status" style="background:#d6f0e4;color:#126241;padding:10px 4vw;font-weight:700">Conectando ao banco de dados…</div>
+.original-logo{display:block;width:190px;max-width:45vw;height:auto;max-height:60px;object-fit:contain;object-position:left center}header{background:#101112}
+/* EscolhaBox: graphite / orange palette and mobile-first record view */
+:root{--ink:#222326;--muted:#64666b;--green:#b5450d;--accent:#ff8a34;--line:#dedee1;--bg:#efeff1;--white:#fff;--dark:#232426}
+body{background:var(--bg)}
+header{background:#101112;border-bottom:3px solid #f47825}
+header .small{color:#b6b6ba}header button{border-color:#737477}
+.btn{background:#b5450d}.btn.secondary,.edit{color:#9f3a08;border-color:#d7d7da}.btn:disabled,.edit:disabled{opacity:.55;cursor:not-allowed}
+.card{border-color:#dcdcdf;box-shadow:0 2px 4px #15151505}
+.card:hover{border-color:#e8752b}.card.primary{background:#252629;border-color:#252629;box-shadow:inset 0 3px 0 #ff8430}.card.primary .small{color:#dedee0}.card.primary strong{color:#ff9b59}
+.panel{box-shadow:0 2px 8px #19191905}
+thead{background:#333437;color:#fff}th,td{border-color:#e4e4e7}tbody tr:hover{background:#fff8f2}
+input,select,textarea{border-color:#ceced2}input:focus,select:focus,textarea:focus{outline-color:#e97530}
+.track{background:#ededee}.fill{background:#e8782d}.badge{background:#e8e8ea;color:#55565a}
+.badge.sent{background:#ffe7d5;color:#943808}.badge.contact{background:#ececee;color:#4c4e52}.badge.advanced{background:#333437;color:#fff}.badge.active{background:#ffdfc7;color:#803007}.badge.prepared{background:#e5e5e8;color:#434449}.badge.high{background:#ffdfc7;color:#793108}.badge.med{background:#fff0d8;color:#77500a}.badge.low,.badge.lost{background:#f9e0dd;color:#9d3029}
+.hint{background:#f5f5f6;border-color:#dedee1}.select-cell input,.select-visible input{accent-color:#bd4b0e}
+.select-visible{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:42px;cursor:pointer}.select-visible input{height:19px;width:19px;margin:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#syncStatus{font-size:13px;padding:9px 4vw!important}
+.list{margin-bottom:20px}.overview{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 18px;margin-bottom:20px}.overview summary{cursor:pointer;font-weight:700;color:#343538;padding:4px 0}.overview[open] summary{margin-bottom:18px}.overview .panel:last-child{margin-bottom:0!important}.overview .grid{margin-bottom:14px}
+.badge{white-space:normal;overflow-wrap:anywhere}
+dialog{max-height:94vh;max-height:94dvh;overflow:hidden}
+dialog form{display:flex;flex-direction:column;max-height:94vh;max-height:94dvh}
+.dialogtop,.actions{flex:none;background:#fff;z-index:1}.formbody{overflow-y:auto;overscroll-behavior:contain;min-height:0}
+@media(max-width:1050px){
+ .tablewrap{overflow:visible;padding:0 16px 16px}
+ table,tbody{display:block;width:100%;min-width:0}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+ tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+ tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px;position:relative;border:1px solid #dedee1;background:#fff;border-radius:12px;padding:15px;min-width:0;align-content:start}
+ tbody tr:hover{background:white}
+ tbody td{padding:0;display:block;min-width:0;border:none;overflow-wrap:anywhere}
+ tbody td.select-cell{position:absolute;right:10px;top:10px;width:auto;padding:6px}
+ .select-cell input{width:20px;height:20px}
+ tbody td:nth-child(2){grid-column:1/-1;padding-right:35px;font-size:17px;line-height:1.3}
+ tbody td:nth-child(2) .small{font-size:13px;margin-top:4px}
+ tbody td:nth-child(n+3):nth-child(-n+7){font-size:14px}
+ tbody td:nth-child(n+3):nth-child(-n+7)::before{display:block;color:#6a6b70;font-size:11px;font-weight:700;letter-spacing:.035em;text-transform:uppercase;margin-bottom:5px}
+ tbody td:nth-child(3)::before{content:"Etapa"}
+ tbody td:nth-child(4)::before{content:"Modalidade"}
+ tbody td:nth-child(5)::before{content:"Fluxo/dia"}
+ tbody td:nth-child(6)::before{content:"Viabilidade"}
+ tbody td:nth-child(7)::before{content:"Retorno"}
+ tbody td:nth-child(8){grid-column:1/-1;border-top:1px solid #ededee;padding-top:12px}
+ .row-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .row-actions button{min-height:44px;padding:9px 8px}
+ .row-actions .edit{background:#b5450d;color:white;border-color:#b5450d}
+ tbody td.empty{grid-column:1/-1;padding:16px;text-align:center}
+ tbody tr:has(td.empty){grid-column:1/-1}
+ .selection-tools{gap:10px;padding:0 16px 14px}
+ .selection-tools .small{width:100%;font-size:12px}
+}
+@media(max-width:600px){
+ main{padding:17px 12px 28px}
+ header{padding:12px;gap:10px}.original-logo{width:145px;max-width:48vw}header button{font-size:12px;padding:9px 10px;min-height:40px}header .small{font-size:11px}
+ h1{font-size:28px;letter-spacing:-1px}.head{gap:10px;margin-bottom:15px}.head p{display:none}.head .btn{width:100%;min-height:46px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+ .card{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left;min-height:64px}
+ .card .small{font-size:12px;line-height:1.25}.card strong{font-size:24px;margin:0;flex:none}
+ .card:first-child{grid-column:1/-1;min-height:60px}.card:first-child .small{font-size:15px;font-weight:700}.card:first-child strong{font-size:30px}
+ .card:last-child{grid-column:auto}
+ .list-header{display:block;padding:16px 14px 10px}.list-header h2{font-size:20px}.list-header .tools{margin-top:10px;gap:7px}.list-header .tools .btn{font-size:12px;padding:8px 10px;min-height:40px;flex:1}
+ .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:0 14px 12px}.filters input,.filters select{min-width:0;max-width:none;width:100%;font-size:16px;padding:10px 8px;min-height:44px}.filters input,.filters #statusFilter{grid-column:1/-1}
+ .selection-tools{padding:0 14px 12px}.bulk-remove{font-size:13px;padding:9px 10px;min-height:42px}
+ .tablewrap{padding:0 10px 12px}tbody{grid-template-columns:minmax(0,1fr)}
+ .overview{padding:12px 14px}.bar-row{grid-template-columns:minmax(90px,120px) minmax(0,1fr) 22px;gap:8px}
+ dialog{width:calc(100vw - 16px);max-width:100%;max-height:94dvh}dialog form{max-height:94dvh}
+ .dialogtop{padding:14px 16px}.dialogtop h2{font-size:18px}.close{width:44px;height:44px}
+ .formbody{padding:14px 16px;gap:13px}.formbody input,.formbody select,.formbody textarea{font-size:16px;min-height:44px}
+ .actions{padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:max(10px,env(safe-area-inset-bottom))}.actions .danger:not([hidden]){grid-column:1/-1;justify-self:start;min-height:32px}.actions .btn{width:100%;min-height:44px;padding:10px 8px;font-size:14px}
+ .toast{left:12px;right:12px;bottom:12px;max-width:none}
+}
+</style></head><body>
+<header><div><img class="original-logo" src="../logo.png" alt="EscolhaBox — logomarca original"><div class="small">Conveniência inteligente</div></div><div><button id="backup">Exportar backup</button></div></header><div id="syncStatus" role="status" style="background:#eeeeef;color:#424347;padding:10px 4vw;font-weight:700">Conectando ao banco de dados…</div>
 <main><div class="head"><div><h1>Controle comercial</h1><p style="color:var(--muted)">Acompanhe propostas, retornos e novas instalações.</p></div><button class="btn" id="add">+ Nova oportunidade</button></div>
 <div class="cards" id="cards"></div>
-<div class="grid"><section class="panel"><h2>Etapas da prospecção</h2><div id="pipeline"></div></section><section class="panel"><h2>Retornos e próximos passos</h2><p class="small">Pendências de propostas e contatos realizados.</p><div id="followups"></div></section></div>
+<section class="panel list"><div class="list-header"><div><h2 id="listTitle">Envios confirmados</h2><div class="small" id="count"></div></div><div class="tools"><button class="btn secondary" id="csv">Exportar CSV</button><button class="btn secondary" id="import">Importar backup</button><input type="file" id="file" accept=".json" hidden></div></div>
+<div class="filters"><input id="search" placeholder="Buscar empresa, responsável ou cidade" aria-label="Buscar"><select id="statusFilter" aria-label="Etapa"><option value="">Todas as etapas</option><option value="inprogress">Negociação / implantação</option><option value="pending">Retornos pendentes</option><option value="confirmed" selected>Envios confirmados</option><option value="opportunities">Oportunidades de expansão</option></select><select id="modFilter" aria-label="Modalidade"><option value="">Todas as modalidades</option><option>Snacks e bebidas</option><option>Café</option><option>Ambos</option><option>A definir</option></select><select id="priorityFilter" aria-label="Prioridade"><option value="">Todas as prioridades</option><option>Alta</option><option>Média</option><option>A avaliar</option></select></div>
+<div class="selection-tools"><label class="select-visible"><input type="checkbox" id="selectAll" aria-label="Selecionar todos os registros visíveis"> Todos</label><button type="button" class="bulk-remove" id="bulkDelete" disabled>Excluir selecionados</button><span class="small" id="selectionCount">Nenhum registro selecionado</span></div><div class="tablewrap"><table><thead><tr><th class="select-cell"><span class="sr-only">Seleção</span></th><th>Empresa / responsável</th><th>Etapa</th><th>Modalidade</th><th>Fluxo/dia</th><th>Viabilidade</th><th>Retorno</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<details class="overview" id="overview"><summary>Indicadores e análise de viabilidade</summary><div class="grid"><section class="panel"><h2>Etapas da prospecção</h2><div id="pipeline"></div></section><section class="panel"><h2>Retornos e próximos passos</h2><p class="small">Pendências de propostas e contatos realizados.</p><div id="followups"></div></section></div>
 <section class="panel" style="margin-bottom:24px"><h2>Termômetro de viabilidade</h2><p class="small">Meta de 50 itens/dia. Mínimo de 20 itens/dia ou R$ 3.000/mês. O fluxo em espera favorece a compra; informe a conversão estimada para refletir o perfil do público.</p><div class="scale"><span class="badge low">Abaixo de 20 · abaixo do mínimo*</span><span class="badge med">20–49 · em avaliação</span><span class="badge high">50+ · meta atingida</span><span class="badge">Sem dados · a avaliar</span></div><p class="small">* A exceção do faturamento mensal pode justificar uma avaliação complementar. Não há garantia de vendas.</p></section>
-<section class="panel list"><div class="list-header"><div><h2>Cadastro de oportunidades</h2><div class="small" id="count"></div></div><div class="tools"><button class="btn secondary" id="csv">Exportar CSV</button><button class="btn secondary" id="import">Importar backup</button><input type="file" id="file" accept=".json" hidden></div></div>
-<div class="filters"><input id="search" placeholder="Buscar empresa, responsável ou cidade" aria-label="Buscar"><select id="statusFilter" aria-label="Etapa"><option value="">Todas as etapas</option><option value="inprogress">Negociação / implantação</option><option value="pending">Retornos pendentes</option><option value="confirmed">Envios confirmados</option><option value="opportunities">Oportunidades de expansão</option></select><select id="modFilter" aria-label="Modalidade"><option value="">Todas as modalidades</option><option>Snacks e bebidas</option><option>Café</option><option>Ambos</option><option>A definir</option></select><select id="priorityFilter" aria-label="Prioridade"><option value="">Todas as prioridades</option><option>Alta</option><option>Média</option><option>A avaliar</option></select></div>
-<div class="selection-tools"><button type="button" class="bulk-remove" id="bulkDelete" disabled>Excluir selecionados</button><span class="small" id="selectionCount">Nenhum registro selecionado</span></div><div class="tablewrap"><table><thead><tr><th class="select-cell"><input type="checkbox" id="selectAll" aria-label="Selecionar todos os registros visíveis"></th><th>Empresa / responsável</th><th>Etapa</th><th>Modalidade</th><th>Fluxo/dia</th><th>Viabilidade</th><th>Retorno</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<div class="footer">Dados armazenados no servidor. Mantenha seu link exclusivo em segurança e exporte backups regularmente.</div></main>
+</details><div class="footer">Dados armazenados no servidor. Mantenha seu link exclusivo em segurança e exporte backups regularmente.</div></main>
 <dialog id="dialog"><form id="form"><div class="dialogtop"><h2 id="dialogTitle">Nova oportunidade</h2><button type="button" class="close" id="close" aria-label="Fechar">×</button></div><div class="formbody"><input type="hidden" name="id"><label>Empresa<input name="name" required></label><label>Cidade<input name="city"></label><label>Segmento<input name="segment"></label><label>Responsável / cargo<input name="person"></label><label>Canal<select name="channel"><option>A definir</option><option>E-mail</option><option>WhatsApp</option><option>LinkedIn</option><option>Telefone</option><option>Presencial</option></select></label><label>E-mail / telefone / perfil<input name="contact"></label><label>Etapa<select name="status" id="statusInput"></select></label><label>Modalidade<select name="mode"><option>A definir</option><option>Snacks e bebidas</option><option>Café</option><option>Ambos</option></select></label><label>Data do contato<input name="contactDate" type="date"></label><label>Data de envio<input name="sentDate" type="date"></label><label>Envio confirmado<select name="confirmed"><option>Não informado</option><option>Sim</option><option>Não</option></select></label><label>Previsão de retorno<input name="returnDate" type="date"></label><label>Prioridade<select name="priority"><option>A avaliar</option><option>Alta</option><option>Média</option></select></label><label>Fluxo de pessoas por dia<input name="flow" type="number" min="0" step="1"></label><label>Perfil do público<select name="profile"><option>Não avaliado</option><option>Em trânsito</option><option>Misto</option><option>Em espera</option><option>Público fixo</option></select></label><label>Permanência média (min)<input name="wait" type="number" min="0"></label><label>Conversão prevista (%)<input name="conversion" type="number" min="0" max="100" step=".1"></label><label>Itens médios por comprador<input name="items" type="number" min=".1" step=".1"></label><label>Preço médio por item (R$)<input name="price" type="number" min="0" step=".01"></label><label>Dias de operação por mês<input name="days" type="number" min="1" max="31"></label><label>Concorrência no ambiente<input name="competition"></label><div class="hint full"><div id="estimate"></div><button type="button" class="edit" id="scenario" style="margin-top:8px">Usar cenário de conversão ilustrativo</button></div><label class="full">Próxima ação / observações<textarea name="notes" rows="4"></textarea></label></div><div class="actions"><button type="button" id="delete" class="danger">Excluir</button><button type="button" class="btn secondary" id="cancel">Cancelar</button><button class="btn" type="submit">Salvar registro</button></div></form></dialog><div id="toast" class="toast" hidden></div>
 <script>
 const statuses={mapped:'Mapeado',prepared:'Abordagem preparada',contact:'Contato realizado',sent:'Proposta enviada',advanced:'Em negociação',implementation:'Em implementação',active:'Em operação',lost:'Encerrado'};
@@ -35,7 +106,7 @@ const isConfirmed=d=>d.confirmed==='Sim'||(d.confirmed!=='Não'&&(d.status==='se
 function calc(d){if(!valid(d.flow)||!valid(d.conversion)||!valid(d.items))return null;let n=num(d.flow)*num(d.conversion)/100*num(d.items);let rev=valid(d.price)&&valid(d.days)?n*num(d.price)*num(d.days):null;return {n,rev};}
 function viability(d){const x=calc(d);if(!x)return ['A avaliar',''];if(x.n>=50)return ['Meta atingida','high'];if(x.n>=20||x.rev!==null&&x.rev>=3000)return ['Viável a avaliar','med'];return ['Abaixo do mínimo','low']}
 function statusClass(s){return s==='implementation'?'advanced':s}
-function syncStatus(text,error=false){$('syncStatus').textContent=text;$('syncStatus').style.background=error?'#fae1e1':'#d6f0e4';$('syncStatus').style.color=error?'#9d3029':'#126241'}
+function syncStatus(text,error=false){$('syncStatus').textContent=text;$('syncStatus').style.background=error?'#fae1e1':'#eeeeef';$('syncStatus').style.color=error?'#9d3029':'#424347'}
 async function loadData(){try{if(!token)throw Error('Link sem chave de acesso. Abra o seu link exclusivo.');const latest=await request('GET');if(!Array.isArray(latest.rows)||!Number.isInteger(latest.revision))throw Error('Dados inválidos');data=latest.rows;committed=JSON.parse(JSON.stringify(data));revision=latest.revision;ready=true;syncStatus('Dados sincronizados');render()}catch(e){ready=false;syncStatus('Não foi possível acessar o CRM. '+e.message,true);render()}}
 async function save(){
  if(!ready||saving)return false;saving=true;syncStatus('Salvando no banco de dados…');render();
@@ -44,7 +115,7 @@ async function save(){
  finally{saving=false;render()}
 }
 function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(window.tt);window.tt=setTimeout(()=>$('toast').hidden=true,3500)}
-function selectStatus(s){selected.clear();$('statusFilter').value=s;render();$('rows').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function selectStatus(s){selected.clear();$('statusFilter').value=s;render();$('listTitle').scrollIntoView({block:'nearest',behavior:'smooth'})}
 for(const [k,v] of Object.entries(statuses)){for(const id of ['statusFilter','statusInput']){let o=document.createElement('option');o.value=k;o.textContent=v;$(id).append(o)}}
 const selected=new Set();let visibleIds=[];
 function updateSelection(){
@@ -60,15 +131,15 @@ async function deleteRecords(ids){if(!ready||saving)return false;
  const idSet=new Set(targets.map(d=>d.id));data=data.filter(d=>!idSet.has(d.id));selected.clear();const ok=await save();if(ok)toast(targets.length===1?'Registro excluído.':targets.length+' registros excluídos.');return ok;
 }
 function render(){
-const stats=[['Oportunidades',data.filter(d=>d.status!=='active').length,'opportunities'],['Envios confirmados',data.filter(isConfirmed).length,'confirmed'],['Em negociação / implantação',data.filter(d=>['advanced','implementation'].includes(d.status)).length,'inprogress'],['Retornos pendentes',data.filter(isPending).length,'pending'],['Em operação',data.filter(d=>d.status==='active').length,'active']];
-$('cards').innerHTML=stats.map(([label,n,key],i)=>'<button class="card '+(i===0?'primary':'')+'" data-stat="'+key+'"><span class="small">'+label+'</span><strong>'+n+'</strong></button>').join('');
+const stats=[['Envios confirmados',data.filter(isConfirmed).length,'confirmed'],['Oportunidades',data.filter(d=>d.status!=='active').length,'opportunities'],['Em negociação / implantação',data.filter(d=>['advanced','implementation'].includes(d.status)).length,'inprogress'],['Retornos pendentes',data.filter(isPending).length,'pending'],['Em operação',data.filter(d=>d.status==='active').length,'active']];
+$('cards').innerHTML=stats.map(([label,n,key],i)=>'<button class="card '+($('statusFilter').value===key?'primary':'')+'" aria-pressed="'+($('statusFilter').value===key)+'" data-stat="'+key+'"><span class="small">'+label+'</span><strong>'+n+'</strong></button>').join('');
 const max=Math.max(1,...Object.keys(statuses).map(s=>data.filter(d=>d.status===s).length));
 $('pipeline').innerHTML=Object.entries(statuses).filter(([s])=>s!=='lost'||data.some(d=>d.status==='lost')).map(([s,l])=>{let n=data.filter(d=>d.status===s).length;return '<div class="bar-row"><span>'+l+'</span><div class="track"><div class="fill" style="width:'+n/max*100+'%"></div></div><b>'+n+'</b></div>'}).join('');
 let pend=data.filter(isPending).sort((a,b)=>(overdue(b)?1:0)-(overdue(a)?1:0)||(a.returnDate||'9999').localeCompare(b.returnDate||'9999'));
 $('followups').innerHTML=pend.length?pend.slice(0,6).map(d=>'<div class="alertrow"><div><b>'+esc(d.name)+'</b><div class="'+(overdue(d)?'due':'small')+'">'+(d.returnDate?(overdue(d)?'Atrasado · ':'Retorno · ')+dt(d.returnDate):'Pendente · sem data definida')+'</div></div><button data-edit="'+esc(d.id)+'">Abrir</button></div>').join(''):'<p class="empty">Nenhum retorno pendente.</p>';
 const q=$('search').value.toLowerCase().trim(),s=$('statusFilter').value,m=$('modFilter').value,p=$('priorityFilter').value;
 const filtered=data.filter(d=>(!q||[d.name,d.person,d.city,d.contact,d.segment].join(' ').toLowerCase().includes(q))&&(!s||(s==='inprogress'?['advanced','implementation'].includes(d.status):s==='pending'?isPending(d):s==='confirmed'?isConfirmed(d):s==='opportunities'?d.status!=='active':d.status===s))&&(!m||d.mode===m)&&(!p||d.priority===p));
-$('count').textContent=filtered.length+' de '+data.length+' registros';visibleIds=filtered.map(d=>d.id);for(const id of selected)if(!visibleIds.includes(id))selected.delete(id);
+$('listTitle').textContent=s?$('statusFilter').selectedOptions[0].textContent:'Todas as oportunidades';$('count').textContent=filtered.length+' de '+data.length+' registros';visibleIds=filtered.map(d=>d.id);for(const id of selected)if(!visibleIds.includes(id))selected.delete(id);
 $('rows').innerHTML=filtered.length?filtered.map(d=>{let [v,c]=viability(d),e=calc(d);return '<tr><td class="select-cell"><input type="checkbox" data-select="'+esc(d.id)+'" aria-label="Selecionar '+esc(d.name)+'" '+(selected.has(d.id)?'checked':'')+'></td><td>'+esc(d.name)+'<div class="small">'+esc([d.city,d.person].filter(Boolean).join(' · ')||d.segment)+'</div></td><td><span class="badge '+statusClass(d.status)+'">'+statuses[d.status]+'</span></td><td>'+esc(d.mode)+'</td><td>'+(valid(d.flow)?num(d.flow).toLocaleString('pt-BR'):'—')+'<div class="small">'+esc(d.profile==='Não avaliado'?'':d.profile)+'</div></td><td><span class="badge '+c+'">'+v+'</span>'+(e?'<div class="small">'+e.n.toFixed(1).replace('.',',')+' itens/dia</div>':'')+'</td><td class="'+(overdue(d)?'due':'')+'">'+(d.returnDate?dt(d.returnDate):isPending(d)?'Pendente':'—')+'</td><td><div class="row-actions"><button class="edit" data-edit="'+esc(d.id)+'">Editar</button><button class="remove-row" data-remove="'+esc(d.id)+'">Excluir</button></div></td></tr>'}).join(''):'<tr><td colspan="8" class="empty">Nenhum registro encontrado.</td></tr>';updateSelection();
 }
 const form=$('form');function openEdit(id){if(!ready||saving)return;let d=data.find(x=>x.id===id);form.reset();for(const el of form.elements)if(el.name)el.value=d?.[el.name]??(el.name==='id'?'':el.name==='status'?'mapped':el.name==='items'?'1':el.tagName==='SELECT'?el.options[0].value:'');$('dialogTitle').textContent=d?'Editar oportunidade':'Nova oportunidade';$('delete').hidden=!d;estimate();$('dialog').showModal()}
